@@ -1,3 +1,8 @@
+---
+layout: single
+author_profile: true
+---
+
 # Hola, soy Jefer Anderson Bejarano Moreno 👋
 ### Analista de Datos | Economista
 
