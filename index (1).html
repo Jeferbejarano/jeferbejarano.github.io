@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jefer Bejarano | Analista de Datos y Economista</title>
+  <meta name="description" content="Portafolio de Jefer Bejarano, analista de datos y economista en Colombia. Proyectos con SQL, Python y visualización de datos." />
+  <meta property="og:title" content="Jefer Bejarano | Analista de Datos y Economista" />
+  <meta property="og:description" content="Proyectos de análisis de datos con SQL, Python y visualización." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f7f9; --surface: #ffffff; --ink: #0f1b2d; --muted: #566176;
+      --line: #e2e6ed; --accent: #0f766e; --accent-ink: #ffffff; --accent-soft: #e3f3f1;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0c1320; --surface: #131c2c; --ink: #e9eef6; --muted: #9aa7bb;
+        --line: #233047; --accent: #2dd4bf; --accent-ink: #06201d; --accent-soft: rgba(45, 212, 191, 0.12);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.65; -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1080px, 100% - 3rem); margin-inline: auto; }
+    .mono { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; }
+
+    /* Encabezado fijo */
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--bg) 85%, transparent);
+      backdrop-filter: blur(10px); border-bottom: 1px solid var(--line);
+    }
+    header .wrap { display: flex; justify-content: space-between; align-items: center; height: 4rem; }
+    .marca { font-weight: 700; text-decoration: none; letter-spacing: -0.01em; }
+    nav { display: flex; align-items: center; gap: 1.75rem; font-size: 0.95rem; }
+    nav a { text-decoration: none; color: var(--muted); transition: color 0.2s; }
+    nav a:hover { color: var(--ink); }
+    nav a.cta { color: var(--accent-ink); background: var(--accent); padding: 0.45rem 1rem; border-radius: 0.5rem; font-weight: 600; }
+    nav a.cta:hover { color: var(--accent-ink); opacity: 0.9; }
+    @media (max-width: 720px) { nav a:not(.cta) { display: none; } }
+
+    /* Presentación */
+    .hero { padding: 5rem 0 4rem; }
+    .hero .wrap { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 3rem; align-items: center; }
+    .etiqueta { color: var(--accent); font-size: 0.9rem; margin: 0 0 1rem; }
+    h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); line-height: 1.1; letter-spacing: -0.03em; margin: 0 0 1.25rem; }
+    .hero p.lead { color: var(--muted); font-size: 1.1rem; max-width: 34rem; margin: 0 0 2rem; }
+    .botones { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .btn {
+      display: inline-block; padding: 0.7rem 1.4rem; border-radius: 0.5rem; font-weight: 600;
+      text-decoration: none; border: 1px solid var(--line); background: var(--surface);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .btn.primario { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .foto {
+      position: relative; width: min(100%, 17rem); aspect-ratio: 1; margin-inline: auto;
+      border-radius: 50%; border: 6px solid var(--surface); outline: 1px solid var(--line);
+      background: var(--accent-soft); overflow: hidden; display: grid; place-items: center;
+      font-size: 3rem; font-weight: 700; color: var(--accent);
+    }
+    .foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    @media (max-width: 800px) {
+      .hero .wrap { grid-template-columns: 1fr; }
+      .foto { order: -1; width: 11rem; margin-inline: 0; }
+    }
+
+    /* Secciones */
+    section { padding: 4rem 0; }
+    section + section { border-top: 1px solid var(--line); }
+    h2 { font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -0.02em; margin: 0 0 0.5rem; }
+    .sub { color: var(--muted); margin: 0 0 2.25rem; max-width: 38rem; }
+    .grid { display: grid; gap: 1.25rem; }
+    .g4 { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+    .g3 { grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 0.9rem;
+      padding: 1.5rem; transition: border-color 0.2s, transform 0.2s;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .card h3 { margin: 0 0 0.5rem; font-size: 1.1rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .card .tag { display: inline-block; font-size: 0.8rem; color: var(--accent); background: var(--accent-soft); padding: 0.15rem 0.6rem; border-radius: 99rem; margin-bottom: 0.9rem; }
+
+    /* Proyectos */
+    .proyecto dl { margin: 1rem 0 1.25rem; display: grid; gap: 0.6rem; font-size: 0.93rem; }
+    .proyecto dt { font-weight: 600; font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); }
+    .proyecto dd { margin: 0; color: var(--muted); }
+    .herramientas { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; }
+    .herramientas span { font-size: 0.8rem; border: 1px solid var(--line); border-radius: 0.4rem; padding: 0.1rem 0.55rem; color: var(--muted); }
+    .enlaces { display: flex; gap: 1.25rem; font-weight: 600; font-size: 0.93rem; }
+    .enlaces a { color: var(--accent); text-decoration: none; }
+    .enlaces a:hover { text-decoration: underline; }
+
+    /* Formación y experiencia (línea de tiempo) */
+    .linea { list-style: none; margin: 0; padding: 0 0 0 0.25rem; border-left: 2px solid var(--line); max-width: 40rem; }
+    .linea li { position: relative; padding: 0 0 2rem 1.75rem; }
+    .linea li:last-child { padding-bottom: 0; }
+    .linea li::before {
+      content: ""; position: absolute; left: -0.6rem; top: 0.35rem; width: 0.8rem; height: 0.8rem;
+      border-radius: 50%; background: var(--accent); border: 3px solid var(--bg);
+    }
+    .linea .fecha { display: block; font-size: 0.85rem; color: var(--accent); margin-bottom: 0.15rem; }
+    .linea h3 { margin: 0 0 0.25rem; font-size: 1.05rem; }
+    .linea p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+    /* Gráfico de ejemplo (SVG que respeta modo claro y oscuro) */
+    .grafico { padding: 1.5rem 1.5rem 1rem; }
+    .grafico svg { width: 100%; height: auto; display: block; }
+    .grafico .rejilla { stroke: var(--line); stroke-width: 1; }
+    .grafico .barra { fill: var(--accent); }
+    .grafico text { fill: var(--muted); font-size: 12px; font-family: "IBM Plex Sans", system-ui, sans-serif; }
+    .grafico .valor { fill: var(--ink); font-weight: 600; }
+    .grafico figcaption { color: var(--muted); font-size: 0.85rem; margin-top: 0.75rem; }
+
+    /* Contacto */
+    .contacto { text-align: center; }
+    .contacto .sub { margin-inline: auto; }
+    .contacto .botones { justify-content: center; }
+    footer { padding: 2rem 0 3rem; text-align: center; color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--line); }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .card, .btn { transition: none; }
+      .card:hover, .btn:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap">
+      <a class="marca" href="#inicio">Jefer Bejarano</a>
+      <nav>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#habilidades">Habilidades</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#formacion">Formación</a>
+        <a class="cta" href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- PRESENTACIÓN -->
+    <div class="hero">
+      <div class="wrap">
+        <div>
+          <p class="etiqueta mono">Analista de datos · Economista</p>
+          <h1>Transformo datos en decisiones estratégicas.</h1>
+          <p class="lead">
+            Soy Jefer Anderson Bejarano Moreno, economista enfocado en análisis de datos, SQL, Python y
+            toma de decisiones basada en evidencia. Dosquebradas, Risaralda, Colombia.
+          </p>
+          <div class="botones">
+            <a class="btn primario" href="#proyectos">Ver proyectos</a>
+            <a class="btn" href="https://github.com/jeferbejarano" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <!-- Sube tu hoja de vida a la raíz del repositorio con el nombre hoja-de-vida.pdf -->
+            <a class="btn" href="hoja-de-vida.pdf" download>Descargar hoja de vida</a>
+            <!-- CAMBIA el enlace por el de tu perfil de LinkedIn -->
+            <a class="btn" href="https://www.linkedin.com/in/TU-USUARIO" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <!-- La foto es perfilpro.jpg (en la raíz del repositorio). Si no existe, se muestran las iniciales. -->
+        <div class="foto" aria-label="Foto de perfil de Jefer Bejarano">
+          JB
+          <img src="perfilpro.jpg" alt="Jefer Bejarano" onerror="this.remove()" />
+        </div>
+      </div>
+    </div>
+
+    <!-- SOBRE MÍ -->
+    <section id="sobre-mi">
+      <div class="wrap">
+        <h2>Sobre mí</h2>
+        <p class="sub">
+          Combino mi formación en análisis económico y cuantitativo con herramientas modernas de
+          programación para identificar patrones, optimizar procesos y resolver problemas reales.
+        </p>
+      </div>
+    </section>
+
+    <!-- HABILIDADES -->
+    <section id="habilidades">
+      <div class="wrap">
+        <h2>Habilidades</h2>
+        <p class="sub">Lo que uso para pasar de los datos a una recomendación clara.</p>
+        <div class="grid g4">
+          <div class="card"><h3>SQL</h3><p>Consultas, uniones y agregaciones para responder preguntas de negocio.</p></div>
+          <div class="card"><h3>Python</h3><p>Limpieza, análisis y automatización de datos.</p></div>
+          <div class="card"><h3>Visualización de datos</h3><p>Gráficos y tableros que comunican hallazgos sin ruido.</p></div>
+          <div class="card"><h3>Análisis económico</h3><p>Enfoque cuantitativo para interpretar resultados y decidir con evidencia.</p></div>
+          <!-- Agrega aquí más tarjetas con tus herramientas reales (Excel, Power BI, Pandas, etc.) -->
+        </div>
+      </div>
+    </section>
+
+    <!-- PROYECTOS: reemplaza el texto entre corchetes. Duplica una tarjeta para agregar más. -->
+    <section id="proyectos">
+      <div class="wrap">
+        <h2>Proyectos</h2>
+        <p class="sub">Cada proyecto explica el problema, las herramientas y el resultado.</p>
+        <div class="grid g3">
+
+          <article class="card proyecto">
+            <span class="tag mono">Análisis · SQL</span>
+            <h3>[Título del proyecto 1]</h3>
+            <dl>
+              <div><dt>Problema</dt><dd>[Qué pregunta de negocio querías responder]</dd></div>
+              <div><dt>Datos</dt><dd>[De dónde vienen y cuántos registros]</dd></div>
+              <div><dt>Resultado</dt><dd>[Hallazgo principal, con un número si puedes]</dd></div>
+            </dl>
+            <div class="herramientas"><span>SQL</span><span>Python</span></div>
+            <div class="enlaces">
+              <a href="https://github.com/jeferbejarano/NOMBRE-DEL-REPO" target="_blank" rel="noopener noreferrer">Ver código</a>
+              <a href="#">Ver informe</a>
+            </div>
+          </article>
+
+          <article class="card proyecto">
+            <span class="tag mono">Visualización</span>
+            <h3>[Título del proyecto 2]</h3>
+            <dl>
+              <div><dt>Problema</dt><dd>[Qué pregunta de negocio querías responder]</dd></div>
+              <div><dt>Datos</dt><dd>[De dónde vienen y cuántos registros]</dd></div>
+              <div><dt>Resultado</dt><dd>[Hallazgo principal, con un número si puedes]</dd></div>
+            </dl>
+            <div class="herramientas"><span>Python</span><span>Visualización</span></div>
+            <div class="enlaces">
+              <a href="https://github.com/jeferbejarano/NOMBRE-DEL-REPO" target="_blank" rel="noopener noreferrer">Ver código</a>
+              <a href="#">Ver informe</a>
+            </div>
+          </article>
+
+          <article class="card proyecto">
+            <span class="tag mono">Economía</span>
+            <h3>[Título del proyecto 3]</h3>
+            <dl>
+              <div><dt>Problema</dt><dd>[Qué pregunta de negocio querías responder]</dd></div>
+              <div><dt>Datos</dt><dd>[De dónde vienen y cuántos registros]</dd></div>
+              <div><dt>Resultado</dt><dd>[Hallazgo principal, con un número si puedes]</dd></div>
+            </dl>
+            <div class="herramientas"><span>Python</span><span>Análisis económico</span></div>
+            <div class="enlaces">
+              <a href="https://github.com/jeferbejarano/NOMBRE-DEL-REPO" target="_blank" rel="noopener noreferrer">Ver código</a>
+              <a href="#">Ver informe</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- GRÁFICO DE EJEMPLO: datos ilustrativos. Reemplaza los valores por los de un proyecto tuyo. -->
+    <section id="visualizacion">
+      <div class="wrap">
+        <h2>Cómo comunico los datos</h2>
+        <p class="sub">Un gráfico simple, con un mensaje claro y sin elementos que distraigan.</p>
+        <figure class="card grafico" style="margin: 0;">
+          <svg viewBox="0 0 600 260" role="img" aria-label="Gráfico de barras de ejemplo: ventas mensuales de enero a junio, con crecimiento sostenido hasta 88 unidades en junio">
+            <!-- Líneas de referencia y etiquetas del eje vertical -->
+            <line class="rejilla" x1="50" x2="580" y1="220" y2="220" />
+            <line class="rejilla" x1="50" x2="580" y1="170" y2="170" />
+            <line class="rejilla" x1="50" x2="580" y1="120" y2="120" />
+            <line class="rejilla" x1="50" x2="580" y1="70" y2="70" />
+            <line class="rejilla" x1="50" x2="580" y1="20" y2="20" />
+            <text x="40" y="224" text-anchor="end">0</text>
+            <text x="40" y="174" text-anchor="end">25</text>
+            <text x="40" y="124" text-anchor="end">50</text>
+            <text x="40" y="74" text-anchor="end">75</text>
+            <text x="40" y="24" text-anchor="end">100</text>
+            <!-- Barras: altura = valor × 2 px -->
+            <rect class="barra" x="66" y="136" width="56" height="84" rx="4" />
+            <rect class="barra" x="154" y="110" width="56" height="110" rx="4" />
+            <rect class="barra" x="242" y="124" width="56" height="96" rx="4" />
+            <rect class="barra" x="330" y="86" width="56" height="134" rx="4" />
+            <rect class="barra" x="418" y="72" width="56" height="148" rx="4" />
+            <rect class="barra" x="506" y="44" width="56" height="176" rx="4" />
+            <!-- Valores sobre cada barra -->
+            <text class="valor" x="94" y="130" text-anchor="middle">42</text>
+            <text class="valor" x="182" y="104" text-anchor="middle">55</text>
+            <text class="valor" x="270" y="118" text-anchor="middle">48</text>
+            <text class="valor" x="358" y="80" text-anchor="middle">67</text>
+            <text class="valor" x="446" y="66" text-anchor="middle">74</text>
+            <text class="valor" x="534" y="38" text-anchor="middle">88</text>
+            <!-- Meses -->
+            <text x="94" y="242" text-anchor="middle">Ene</text>
+            <text x="182" y="242" text-anchor="middle">Feb</text>
+            <text x="270" y="242" text-anchor="middle">Mar</text>
+            <text x="358" y="242" text-anchor="middle">Abr</text>
+            <text x="446" y="242" text-anchor="middle">May</text>
+            <text x="534" y="242" text-anchor="middle">Jun</text>
+          </svg>
+          <figcaption>Ejemplo ilustrativo con datos de muestra. Reemplázalo por un gráfico de uno de tus proyectos.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- FORMACIÓN Y EXPERIENCIA: reemplaza los marcadores entre corchetes. Duplica un bloque <li> para agregar más. -->
+    <section id="formacion">
+      <div class="wrap">
+        <h2>Formación y experiencia</h2>
+        <p class="sub">Mi recorrido académico y profesional.</p>
+        <ol class="linea">
+          <li>
+            <span class="fecha mono">[Año – Año]</span>
+            <h3>[Cargo o rol]</h3>
+            <p>[Empresa]. [Qué lograste, con un número si puedes]</p>
+          </li>
+          <li>
+            <span class="fecha mono">[Año – Año]</span>
+            <h3>Economista</h3>
+            <p>[Universidad]</p>
+          </li>
+          <li>
+            <span class="fecha mono">[Año]</span>
+            <h3>[Curso o certificación en datos]</h3>
+            <p>[Institución o plataforma]</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="contacto">
+      <div class="wrap">
+        <h2>Trabajemos juntos</h2>
+        <p class="sub">¿Tienes datos y una pregunta por resolver? Escríbeme.</p>
+        <div class="botones">
+          <!-- CAMBIA el correo por el tuyo -->
+          <a class="btn primario" href="mailto:tu-correo@ejemplo.com">Enviar correo</a>
+          <a class="btn" href="https://www.linkedin.com/in/TU-USUARIO" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="btn" href="https://github.com/jeferbejarano" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© <span id="anio"></span> Jefer Bejarano · Dosquebradas, Risaralda, Colombia</div>
+  </footer>
+
+  <script>document.getElementById("anio").textContent = new Date().getFullYear();</script>
+</body>
+</html>
