@@ -1,0 +1,24 @@
+remote_theme: "mmistakes/minimal-mistakes@4.26.2"
+minimal_mistakes_skin: "air"
+
+locale: "es-ES"
+title: "Jefer Bejarano"
+subtitle: "Analista de Datos | Economista"
+name: "Jefer Bejarano"
+description: "Portafolio de Análisis de Datos, Economía Cuantitativa y Visualización."
+
+author:
+  name: "Jefer Bejarano"
+  bio: "Economista enfocado en análisis de datos, SQL, Python y toma de decisiones basada en evidencia."
+  location: "Colombia"
+  links:
+    - label: "GitHub"
+      icon: "fab fa-fw fa-github"
+      url: "https://github.com"
+    - label: "LinkedIn"
+      icon: "fab fa-fw fa-linkedin"
+      url: "https://linkedin.com"
+
+plugins:
+  - jekyll-include-cache
+
