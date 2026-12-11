@@ -1,5 +1,5 @@
 remote_theme: "mmistakes/minimal-mistakes@4.26.2"
-minimal_mistakes_skin: "air"
+minimal_mistakes_skin: "contrast"
 
 locale: "es-ES"
 title: "Jefer Bejarano"
@@ -9,8 +9,9 @@ description: "Portafolio de Análisis de Datos, Economía Cuantitativa y Visuali
 
 author:
   name: "Jefer Bejarano"
+  avatar: "/perfil.jpeg"
   bio: "Economista enfocado en análisis de datos, SQL, Python y toma de decisiones basada en evidencia."
-  location: "Colombia"
+  location: "Dosquebradas, Risaralda, Colombia"
   links:
     - label: "GitHub"
       icon: "fab fa-fw fa-github"
@@ -21,4 +22,3 @@ author:
 
 plugins:
   - jekyll-include-cache
-
